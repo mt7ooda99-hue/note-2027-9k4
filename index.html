@@ -42,7 +42,9 @@
     margin-bottom:10px; direction:ltr;
   }
 
-  .heart-wrap{width:min(46vw,190px); margin:4px 0 2px; position:relative}
+  .heart-wrap{width:min(46vw,190px); height:calc(min(46vw,190px) * 1.071); margin:4px 0 2px; position:relative;
+    transition:height .85s cubic-bezier(.4,0,.2,1), margin .85s ease}
+  .heart-wrap.gone{height:0; margin:0; overflow:hidden}
   .heart-wrap svg{width:100%; height:auto; display:block; overflow:visible;
     filter:drop-shadow(0 0 18px rgba(255,124,156,.45))}
   #hl,#hr{transform-box:fill-box; transform-origin:50% 55%; transition:transform 1.15s cubic-bezier(.22,.9,.28,1), opacity .9s ease .25s}
@@ -259,6 +261,7 @@
     var cx = W / 2, cy = H * 0.34;
     setTimeout(function(){ wrap.classList.add('open'); burst(cx, cy, 16); }, 1250);
     setTimeout(function(){ burst(cx, cy + 40, 10); }, 2100);
+    setTimeout(function(){ wrap.classList.add('gone'); }, 2450);
   }
 
   gate.addEventListener('click', function(){ start(true); });
